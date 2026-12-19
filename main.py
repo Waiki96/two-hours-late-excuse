@@ -4,14 +4,18 @@
 # stands in for /output (the same convention the make.fun game kits use).
 import os
 
+# The excuse: one short message to the boss after oversleeping two hours.
+# Kept under 25 words and 180 characters so it passes the bounty's length gates.
 TEXT = "Sorry I'm late, boss. I dreamed I was already at work, and it was going so well I stayed."
 
 
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as handle:
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as handle:
         handle.write(TEXT + "\n")
+    print(f"wrote {path}")
 
 
 if __name__ == "__main__":
